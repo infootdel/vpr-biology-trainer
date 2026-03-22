@@ -56,6 +56,16 @@ interface TestProgress {
   endTime?: number
 }
 
+// Пути к сгенерированным изображениям
+const images = {
+  flower: '/images/flower_structure.png',
+  leaf: '/images/leaf_structure.png',
+  root: '/images/root_structure.png',
+  mushroom: '/images/mushroom_structure.png',
+  stem: '/images/stem_structure.png',
+  cell: '/images/plant_cell.png'
+}
+
 // Генерация placeholder изображений с описаниями
 const generatePlaceholder = (description: string, width = 400, height = 300) => {
   return `data:image/svg+xml,${encodeURIComponent(`
@@ -78,7 +88,7 @@ const variants: Variant[] = [
         id: 1,
         type: 'single',
         text: 'Рассмотрите изображение цветка ромашки. Какой орган растения обозначен цифрой 1?',
-        image: generatePlaceholder('Цветок ромашки: 1 - лепестки, 2 - тычинки, 3 - пестик'),
+        image: images.flower,
         imageDescription: 'Строение цветка ромашки',
         options: ['Лепестки (венчик)', 'Тычинки', 'Пестик', 'Чашелистики'],
         correctAnswer: 'Лепестки (венчик)',
@@ -91,7 +101,7 @@ const variants: Variant[] = [
         id: 2,
         type: 'multiple',
         text: 'Рассмотрите изображение строения листа. Какие структуры обозначены цифрами? Выберите все верные утверждения.',
-        image: generatePlaceholder('Строение листа: 1 - кожица, 2 - устьица, 3 - мякоть листа'),
+        image: images.leaf,
         imageDescription: 'Поперечный срез листа',
         options: [
           'Цифрой 1 обозначена кожица с кутикулой',
@@ -351,7 +361,7 @@ const variants: Variant[] = [
         id: 1,
         type: 'single',
         text: 'Рассмотрите изображение строения корня. В какой зоне корня находятся корневые волоски?',
-        image: generatePlaceholder('Зоны корня: 1 - корневой чехлик, 2 - зона деления, 3 - зона роста, 4 - зона всасывания с корневыми волосками'),
+        image: images.root,
         imageDescription: 'Зоны корня растения',
         options: ['Зона всасывания', 'Зона деления', 'Зона роста', 'Зона проведения'],
         correctAnswer: 'Зона всасывания',
@@ -364,7 +374,7 @@ const variants: Variant[] = [
         id: 2,
         type: 'multiple',
         text: 'Рассмотрите изображение клетки под микроскопом. Какие структуры видны на рисунке? Выберите все верные варианты.',
-        image: generatePlaceholder('Растительная клетка: 1 - ядро, 2 - хлоропласты, 3 - вакуоль, 4 - клеточная стенка'),
+        image: images.cell,
         imageDescription: 'Растительная клетка',
         options: [
           'Ядро с ядерной оболочкой',
@@ -629,7 +639,7 @@ const variants: Variant[] = [
         id: 1,
         type: 'single',
         text: 'Рассмотрите изображение строения гриба. Что обозначено цифрой 1?',
-        image: generatePlaceholder('Шляпочный гриб: 1 - шляпка, 2 - ножка, 3 - грибница (мицелий)'),
+        image: images.mushroom,
         imageDescription: 'Строение шляпочного гриба',
         options: ['Шляпка', 'Ножка', 'Грибница (мицелий)', 'Плодовое тело'],
         correctAnswer: 'Шляпка',
@@ -642,7 +652,7 @@ const variants: Variant[] = [
         id: 2,
         type: 'multiple',
         text: 'Рассмотрите схему строения стебля. Какие утверждения верны?',
-        image: generatePlaceholder('Строение стебля: кора (пробка, луб), камбий, древесина, сердцевина'),
+        image: images.stem,
         imageDescription: 'Поперечный срез стебля',
         options: [
           'Камбий обеспечивает рост стебля в толщину',
