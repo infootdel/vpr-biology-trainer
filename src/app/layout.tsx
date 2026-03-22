@@ -14,24 +14,29 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Z.ai Code Scaffold - AI-Powered Development",
-  description: "Modern Next.js scaffold optimized for AI-powered development with Z.ai. Built with TypeScript, Tailwind CSS, and shadcn/ui.",
-  keywords: ["Z.ai", "Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui", "AI development", "React"],
-  authors: [{ name: "Z.ai Team" }],
+  title: "ВПР Биология 7 класс — Интерактивный тренажёр",
+  description: "Бесплатный интерактивный тренажёр для подготовки к ВПР по биологии за 7 класс. 3 варианта по 19 заданий, соответствуют КИМ 2026 и ФГОС ООО.",
+  keywords: ["ВПР", "биология", "7 класс", "тренажёр", "подготовка", "тест", "КИМ", "ФГОС", "ФИОКО", "учеба", "школа"],
+  authors: [{ name: "Учитель биологии" }],
   icons: {
-    icon: "https://z-cdn.chatglm.cn/z-ai/static/logo.svg",
+    icon: "/favicon.ico",
   },
   openGraph: {
-    title: "Z.ai Code Scaffold",
-    description: "AI-powered development with modern React stack",
-    url: "https://chat.z.ai",
-    siteName: "Z.ai",
+    title: "ВПР Биология 7 класс — Интерактивный тренажёр",
+    description: "Бесплатный интерактивный тренажёр для подготовки к ВПР по биологии за 7 класс. 3 варианта по 19 заданий.",
+    url: "https://vpr-biology-trainer.vercel.app",
+    siteName: "ВПР Биология 7 класс",
     type: "website",
+    locale: "ru_RU",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Z.ai Code Scaffold",
-    description: "AI-powered development with modern React stack",
+    title: "ВПР Биология 7 класс — Интерактивный тренажёр",
+    description: "Бесплатный интерактивный тренажёр для подготовки к ВПР по биологии за 7 класс.",
+  },
+  robots: {
+    index: true,
+    follow: true,
   },
 };
 
@@ -41,7 +46,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="ru" suppressHydrationWarning>
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
       >

@@ -41,7 +41,7 @@
 ### Клонирование
 
 ```bash
-git clone https://github.com/ВАШ_НИК/vpr-biology-trainer.git
+git clone https://github.com/infootdel/vpr-biology-trainer.git
 cd vpr-biology-trainer
 ```
 
