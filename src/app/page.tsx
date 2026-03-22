@@ -16,6 +16,18 @@ import {
   Trophy, AlertCircle, Leaf, Flower2, Bug, Microscope, 
   BarChart3, Home, HelpCircle, Sparkles, Target
 } from 'lucide-react'
+import {
+  FlowerStructureSvg,
+  LeafStructureSvg,
+  RootZonesSvg,
+  PlantCellSvg,
+  MushroomStructureSvg,
+  StemStructureSvg,
+  SoilOrganismsChart,
+  PhotosynthesisGraph,
+  NutrientCycleSvg,
+  CellComparisonSvg
+} from '@/components/biology-diagrams'
 
 // Типы заданий
 type QuestionType = 'single' | 'multiple' | 'matching' | 'fillblank' | 'sequence' | 'table'
@@ -25,6 +37,7 @@ interface Question {
   type: QuestionType
   text: string
   image?: string
+  imageComponent?: React.ComponentType
   imageDescription?: string
   options?: string[]
   correctAnswer: string | string[] | number[] | Record<string, string>
@@ -56,27 +69,6 @@ interface TestProgress {
   endTime?: number
 }
 
-// Пути к сгенерированным изображениям
-const images = {
-  flower: '/images/flower_structure.png',
-  leaf: '/images/leaf_structure.png',
-  root: '/images/root_structure.png',
-  mushroom: '/images/mushroom_structure.png',
-  stem: '/images/stem_structure.png',
-  cell: '/images/plant_cell.png'
-}
-
-// Генерация placeholder изображений с описаниями
-const generatePlaceholder = (description: string, width = 400, height = 300) => {
-  return `data:image/svg+xml,${encodeURIComponent(`
-    <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
-      <rect fill="#e8f5e9" width="${width}" height="${height}"/>
-      <text x="50%" y="45%" font-family="Arial" font-size="14" fill="#2e7d32" text-anchor="middle">${description}</text>
-      <text x="50%" y="55%" font-family="Arial" font-size="12" fill="#666" text-anchor="middle">[Иллюстрация]</text>
-    </svg>
-  `)}`
-}
-
 // Данные вариантов ВПР
 const variants: Variant[] = [
   {
@@ -88,7 +80,7 @@ const variants: Variant[] = [
         id: 1,
         type: 'single',
         text: 'Рассмотрите изображение цветка ромашки. Какой орган растения обозначен цифрой 1?',
-        image: images.flower,
+        imageComponent: FlowerStructureSvg,
         imageDescription: 'Строение цветка ромашки',
         options: ['Лепестки (венчик)', 'Тычинки', 'Пестик', 'Чашелистики'],
         correctAnswer: 'Лепестки (венчик)',
@@ -101,7 +93,7 @@ const variants: Variant[] = [
         id: 2,
         type: 'multiple',
         text: 'Рассмотрите изображение строения листа. Какие структуры обозначены цифрами? Выберите все верные утверждения.',
-        image: images.leaf,
+        imageComponent: LeafStructureSvg,
         imageDescription: 'Поперечный срез листа',
         options: [
           'Цифрой 1 обозначена кожица с кутикулой',
@@ -361,7 +353,7 @@ const variants: Variant[] = [
         id: 1,
         type: 'single',
         text: 'Рассмотрите изображение строения корня. В какой зоне корня находятся корневые волоски?',
-        image: images.root,
+        imageComponent: RootZonesSvg,
         imageDescription: 'Зоны корня растения',
         options: ['Зона всасывания', 'Зона деления', 'Зона роста', 'Зона проведения'],
         correctAnswer: 'Зона всасывания',
@@ -374,7 +366,7 @@ const variants: Variant[] = [
         id: 2,
         type: 'multiple',
         text: 'Рассмотрите изображение клетки под микроскопом. Какие структуры видны на рисунке? Выберите все верные варианты.',
-        image: images.cell,
+        imageComponent: PlantCellSvg,
         imageDescription: 'Растительная клетка',
         options: [
           'Ядро с ядерной оболочкой',
@@ -639,7 +631,7 @@ const variants: Variant[] = [
         id: 1,
         type: 'single',
         text: 'Рассмотрите изображение строения гриба. Что обозначено цифрой 1?',
-        image: images.mushroom,
+        imageComponent: MushroomStructureSvg,
         imageDescription: 'Строение шляпочного гриба',
         options: ['Шляпка', 'Ножка', 'Грибница (мицелий)', 'Плодовое тело'],
         correctAnswer: 'Шляпка',
@@ -652,7 +644,7 @@ const variants: Variant[] = [
         id: 2,
         type: 'multiple',
         text: 'Рассмотрите схему строения стебля. Какие утверждения верны?',
-        image: images.stem,
+        imageComponent: StemStructureSvg,
         imageDescription: 'Поперечный срез стебля',
         options: [
           'Камбий обеспечивает рост стебля в толщину',
@@ -1694,7 +1686,19 @@ export default function BiologyQuiz() {
                 </p>
 
                 {/* Изображение */}
-                {question?.image && (
+                {question?.imageComponent ? (
+                  <div className="rounded-lg overflow-hidden border bg-white dark:bg-gray-800 p-2">
+                    {(() => {
+                      const SvgComponent = question.imageComponent as React.ComponentType
+                      return <SvgComponent />
+                    })()}
+                    {question.imageDescription && (
+                      <p className="text-sm text-center text-muted-foreground pt-2 border-t mt-2">
+                        {question.imageDescription}
+                      </p>
+                    )}
+                  </div>
+                ) : question?.image ? (
                   <div className="rounded-lg overflow-hidden border bg-white dark:bg-gray-800">
                     <img
                       src={question.image}
@@ -1705,7 +1709,7 @@ export default function BiologyQuiz() {
                       {question.imageDescription}
                     </p>
                   </div>
-                )}
+                ) : null}
 
                 {/* Варианты ответов */}
                 {renderQuestion()}
